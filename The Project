@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRINCELEADS — THE DROP</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,600;0,700;0,800;0,900;1,700;1,900&family=Barlow:wght@300;400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --B:#07080A;
+  --S:#0D0F12;
+  --C:#141820;
+  --L:#1C2230;
+  --W:#F0EDE6;
+  --G:#FFB800;
+  --G2:#FFC933;
+  --G3:#FFD966;
+  --R:#FF3B30;
+  --GR:#3DD68C;
+  --BL:#4A9EFF;
+  --DIM:#3A3E4A;
+  --MID:#6B7280;
+  --BORDER:rgba(240,237,230,0.08);
+  --GBORDER:rgba(255,184,0,0.2);
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--B);
+  color:var(--W);
+  font-family:'Barlow',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+  min-height:100vh;
+}
+
+/* CURSOR */
+#CUR{position:fixed;width:8px;height:8px;background:var(--G);border-radius:50%;pointer-events:none;z-index:9999;mix-blend-mode:difference;transition:transform 0.15s;}
+#CUR2{position:fixed;width:24px;height:24px;border:1px solid rgba(255,184,0,0.4);border-radius:50%;pointer-events:none;z-index:9998;transition:left 0.06s,top 0.06s;}
+
+/* PROGRESS */
+#PROG{position:fixed;top:0;left:0;height:2px;background:var(--G);z-index:9999;width:0%;transition:width 0.1s;}
+
+/* TICKER */
+.TICKER{
+  background:var(--G);
+  padding:9px 0;
+  overflow:hidden;
+  position:fixed;top:0;left:0;right:0;z-index:200;
+}
+.TICK-INNER{
+  display:flex;white-space:nowrap;
+  animation:TICK 22s linear infinite;
+}
+@keyframes TICK{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.TI{
+  display:inline-flex;align-items:center;gap:14px;padding:0 24px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;
+  letter-spacing:0.2em;text-transform:uppercase;color:var(--B);
+}
+.TI-SEP{color:rgba(9,9,7,0.25);}
+
+/* NAV */
+nav{
+  position:fixed;top:34px;left:0;right:0;z-index:100;
+  padding:0 48px;height:56px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(7,8,10,0.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--BORDER);
+}
+.N-LOGO{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:18px;letter-spacing:0.22em;color:var(--W);}
+.N-LOGO span{color:var(--G);}
+.N-LIVE{display:flex;align-items:center;gap:8px;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.2em;color:var(--GR);}
+.N-DOT{width:6px;height:6px;background:var(--GR);border-radius:50%;animation:blink 1.4s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+
+/* ══ HERO DROP ══ */
+#HERO{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:140px 48px 80px;
+  position:relative;overflow:hidden;
+}
+
+.STRIPE-BG{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(-45deg,transparent,transparent 80px,rgba(240,237,230,0.012) 80px,rgba(240,237,230,0.012) 82px);
+  pointer-events:none;
+}
+
+.BG-WORD{
+  position:absolute;
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:min(50vw,540px);color:rgba(255,184,0,0.03);
+  line-height:1;pointer-events:none;user-select:none;
+  top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;letter-spacing:-0.02em;
+}
+
+.EYEBROW{
+  display:flex;align-items:center;gap:12px;margin-bottom:32px;
+}
+.EY-TAG{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.3em;color:var(--G);border:1px solid var(--GBORDER);padding:4px 10px;text-transform:uppercase;}
+.EY-TAG::before{content:'"';}
+.EY-TAG::after{content:'"';}
+.EY-SLASH{font-family:'Barlow Condensed',sans-serif;font-weight:300;font-size:11px;color:var(--DIM);letter-spacing:0.2em;}
+
+.DROP-HEADLINE{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:clamp(64px,13vw,180px);line-height:0.87;letter-spacing:-0.02em;
+  color:var(--W);margin-bottom:48px;
+}
+.DROP-HEADLINE .GOLD{color:var(--G);}
+.DROP-HEADLINE .GHOST{color:var(--DIM);}
+
+/* LIVE COUNTER STRIP */
+.COUNTER-STRIP{
+  display:flex;gap:0;
+  border:1px solid var(--BORDER);
+  margin-bottom:56px;
+  background:var(--S);
+}
+.CS-CELL{
+  flex:1;padding:20px 28px;border-right:1px solid var(--BORDER);
+  position:relative;overflow:hidden;transition:background 0.2s;
+}
+.CS-CELL:hover{background:var(--C);}
+.CS-CELL:last-child{border-right:none;}
+.CS-CELL::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--G);transform:scaleX(0);transform-origin:left;transition:transform 0.4s;}
+.CS-CELL:hover::after{transform:scaleX(1);}
+.CS-NUM{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:40px;color:var(--G);line-height:1;letter-spacing:0.02em;}
+.CS-LABEL{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:0.2em;color:var(--MID);text-transform:uppercase;margin-top:4px;}
+
+/* EMAIL CAPTURE */
+.EMAIL-MODULE{
+  display:grid;grid-template-columns:1fr auto;gap:0;
+  border:1px solid var(--GBORDER);max-width:680px;
+  position:relative;
+}
+.EMAIL-MODULE::before{
+  content:'"SECURE YOUR SPOT"';
+  position:absolute;top:-10px;left:16px;
+  background:var(--B);padding:0 8px;
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:0.2em;color:var(--G);
+}
+.EMAIL-INPUT{
+  padding:18px 24px;background:transparent;border:none;
+  color:var(--W);font-family:'Barlow Condensed',sans-serif;font-size:16px;
+  letter-spacing:0.05em;outline:none;width:100%;
+}
+.EMAIL-INPUT::placeholder{color:var(--DIM);}
+.EMAIL-BTN{
+  padding:18px 32px;background:var(--G);border:none;
+  color:var(--B);font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:12px;letter-spacing:0.25em;text-transform:uppercase;
+  cursor:none;transition:background 0.15s;white-space:nowrap;
+}
+.EMAIL-BTN:hover{background:var(--G2);}
+
+.EMAIL-NOTE{
+  margin-top:10px;font-family:'Share Tech Mono',monospace;font-size:9px;
+  letter-spacing:0.15em;color:var(--DIM);
+}
+
+/* SUCCESS STATE */
+.EMAIL-SUCCESS{
+  display:none;padding:18px 24px;
+  border:1px solid var(--GR);background:rgba(61,214,140,0.05);
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:16px;letter-spacing:0.1em;color:var(--GR);
+  max-width:680px;
+}
+
+/* ══ VOTE SECTION ══ */
+#VOTE{padding:100px 48px;background:var(--W);color:var(--B);position:relative;overflow:hidden;}
+#VOTE::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(-45deg,transparent,transparent 60px,rgba(9,9,7,0.025) 60px,rgba(9,9,7,0.025) 62px);
+}
+.VOTE-INNER{position:relative;}
+
+.SEC-HEAD{margin-bottom:64px;}
+.SEC-OW{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:9px;
+  letter-spacing:0.3em;color:rgba(9,9,7,0.35);border:1px solid rgba(9,9,7,0.12);
+  padding:4px 10px;text-transform:uppercase;margin-bottom:20px;
+}
+.SEC-TITLE-B{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:clamp(48px,8vw,100px);line-height:0.88;letter-spacing:-0.02em;color:var(--B);
+}
+.SEC-TITLE-B .GHOST{color:rgba(9,9,7,0.12);}
+.SEC-SUB{font-family:'Barlow',sans-serif;font-weight:300;font-size:14px;color:rgba(9,9,7,0.45);line-height:1.75;max-width:520px;margin-top:16px;}
+.SEC-SUB strong{color:var(--B);font-weight:500;}
+
+/* TRADE VOTE CARDS */
+.TRADE-GRID{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:40px;
+}
+.TRADE-CARD{
+  background:var(--B);border:1px solid rgba(240,237,230,0.08);
+  padding:28px 24px;position:relative;overflow:hidden;
+  cursor:none;transition:all 0.25s;
+}
+.TRADE-CARD:hover{border-color:var(--G);background:#0F0E0B;}
+.TRADE-CARD.VOTED{border-color:var(--G);background:rgba(255,184,0,0.05);}
+.TRADE-CARD.VOTED::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--G);
+}
+
+.TC-ICON{font-size:28px;margin-bottom:12px;display:block;}
+.TC-TRADE{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:20px;letter-spacing:0.08em;color:var(--W);margin-bottom:4px;}
+.TC-SUB{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.15em;color:var(--MID);text-transform:uppercase;margin-bottom:16px;}
+
+/* VOTE BAR */
+.VOTE-BAR-WRAP{margin-bottom:14px;}
+.VB-TRACK{height:3px;background:rgba(245,242,236,0.06);}
+.VB-FILL{height:100%;background:var(--G);transition:width 0.8s ease;}
+.VB-NUMS{display:flex;justify-content:space-between;margin-top:5px;}
+.VB-COUNT{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;color:var(--G);}
+.VB-PCT{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--MID);}
+
+.VOTE-BTN{
+  width:100%;padding:10px;background:none;
+  border:1px solid rgba(245,242,236,0.1);color:var(--MID);
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;
+  letter-spacing:0.2em;text-transform:uppercase;cursor:none;transition:all 0.2s;
+}
+.VOTE-BTN:hover{border-color:var(--G);color:var(--G);}
+.TRADE-CARD.VOTED .VOTE-BTN{background:var(--G);border-color:var(--G);color:var(--B);}
+
+/* ══ WHY WE TURN MOST AWAY ══ */
+#WHY{padding:100px 48px;background:var(--B);position:relative;overflow:hidden;}
+
+.WHY-GRID{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border:1px solid var(--BORDER);margin-top:64px;
+}
+
+.WHY-LEFT{
+  padding:56px 48px;border-right:1px solid var(--BORDER);
+  display:flex;flex-direction:column;justify-content:center;
+}
+
+.BECAUSE-LABEL{
+  font-family:'Share Tech Mono',monospace;font-size:9px;
+  letter-spacing:0.4em;color:var(--G);text-transform:uppercase;margin-bottom:24px;
+  display:flex;align-items:center;gap:10px;
+}
+.BECAUSE-LABEL::before{content:'';width:24px;height:1px;background:var(--G);}
+
+.BECAUSE-STATEMENT{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:clamp(28px,3.5vw,46px);line-height:1.05;letter-spacing:0.01em;color:var(--W);
+  margin-bottom:24px;
+}
+
+.BECAUSE-STATEMENT .GOLD{color:var(--G);}
+
+.BECAUSE-BODY{
+  font-family:'Barlow',sans-serif;font-weight:300;font-size:13px;
+  color:var(--MID);line-height:1.85;
+}
+.BECAUSE-BODY strong{color:var(--W);font-weight:500;}
+
+/* REJECTION REASONS */
+.WHY-RIGHT{padding:0;}
+
+.REJECT-ROW{
+  padding:24px 32px;border-bottom:1px solid var(--BORDER);
+  display:flex;gap:16px;align-items:flex-start;
+  transition:background 0.2s;position:relative;overflow:hidden;
+}
+.REJECT-ROW:last-child{border-bottom:none;}
+.REJECT-ROW:hover{background:rgba(255,184,0,0.03);}
+.REJECT-ROW::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--R);transform:scaleY(0);transform-origin:bottom;transition:transform 0.3s;
+}
+.REJECT-ROW:hover::before{transform:scaleY(1);}
+
+.RR-X{
+  width:28px;height:28px;background:rgba(255,59,48,0.1);border:1px solid rgba(255,59,48,0.2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:14px;color:var(--R);
+  margin-top:2px;
+}
+.RR-BODY{}
+.RR-TITLE{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:0.05em;color:var(--W);margin-bottom:4px;}
+.RR-DESC{font-family:'Barlow',sans-serif;font-weight:300;font-size:12px;color:var(--MID);line-height:1.6;}
+.RR-DESC strong{color:var(--W);font-weight:500;}
+
+/* SERVICE TECH CONTRAST */
+.SERVICE-TECH-STRIP{
+  margin-top:48px;
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border:1px solid var(--BORDER);
+}
+.STS-COL{padding:36px;}
+.STS-COL:first-child{border-right:1px solid var(--BORDER);}
+.STS-LABEL{
+  font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.3em;
+  text-transform:uppercase;margin-bottom:20px;padding-bottom:12px;
+  border-bottom:1px solid var(--BORDER);display:flex;align-items:center;gap:8px;
+}
+.STS-LABEL.BAD{color:var(--R);}
+.STS-LABEL.GOOD{color:var(--GR);}
+.STS-ITEM{
+  display:flex;gap:10px;align-items:flex-start;
+  font-family:'Barlow',sans-serif;font-weight:300;font-size:12px;
+  color:var(--MID);padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.03);
+  line-height:1.5;
+}
+.STS-ITEM:last-child{border-bottom:none;}
+.STS-ICON{flex-shrink:0;font-size:12px;margin-top:2px;}
+
+/* ══ NOMINATE ══ */
+#NOMINATE{padding:100px 48px;background:#050608;position:relative;overflow:hidden;}
+
+#NOMINATE::before{
+  content:'NOMINATE';position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:min(28vw,280px);color:rgba(255,184,0,0.025);
+  pointer-events:none;white-space:nowrap;letter-spacing:0.1em;
+}
+
+.NOM-LAYOUT{
+  display:grid;grid-template-columns:1fr 1fr;gap:64px;position:relative;
+}
+
+.NOM-FORM{
+  border:1px solid var(--GBORDER);padding:40px;background:var(--S);position:relative;
+}
+.NOM-FORM::before{
+  content:'"SUBMIT A TECHNICIAN"';
+  position:absolute;top:-10px;left:20px;
+  background:#050608;padding:0 8px;
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:0.25em;color:var(--G);
+}
+
+.FORM-FIELD{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+.F-LABEL{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:0.25em;color:var(--MID);text-transform:uppercase;}
+.F-INPUT,.F-SELECT,.F-TEXTAREA{
+  background:var(--C);border:1px solid var(--BORDER);
+  padding:11px 14px;color:var(--W);
+  font-family:'Barlow Condensed',sans-serif;font-size:15px;letter-spacing:0.03em;
+  outline:none;transition:border-color 0.2s;width:100%;
+}
+.F-INPUT:focus,.F-SELECT:focus,.F-TEXTAREA:focus{border-color:var(--G);}
+.F-INPUT::placeholder,.F-TEXTAREA::placeholder{color:var(--DIM);}
+.F-SELECT option{background:var(--C);}
+.F-TEXTAREA{resize:vertical;min-height:80px;font-size:14px;line-height:1.5;}
+
+.FORM-ROW{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+.BTN-SUBMIT{
+  width:100%;padding:14px;background:var(--G);border:none;
+  color:var(--B);font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:12px;letter-spacing:0.25em;text-transform:uppercase;
+  cursor:none;transition:background 0.15s;margin-top:8px;
+}
+.BTN-SUBMIT:hover{background:var(--G2);}
+
+/* NOMINEE LIST */
+.NOM-LIST{display:flex;flex-direction:column;gap:10px;}
+
+.NOM-CARD{
+  background:var(--C);border:1px solid var(--BORDER);
+  padding:18px 20px;display:flex;align-items:center;gap:16px;
+  transition:border-color 0.2s;position:relative;overflow:hidden;
+}
+.NOM-CARD:hover{border-color:var(--GBORDER);}
+.NOM-CARD::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--G);transform:scaleY(0);transform-origin:bottom;transition:transform 0.3s;
+}
+.NOM-CARD:hover::before{transform:scaleY(1);}
+
+.NC-RANK{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:24px;
+  color:var(--DIM);min-width:32px;
+}
+.NC-RANK.TOP{color:var(--G);}
+
+.NC-INFO{flex:1;}
+.NC-NAME{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:0.05em;color:var(--W);}
+.NC-TRADE{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:0.2em;color:var(--MID);text-transform:uppercase;margin-top:2px;}
+.NC-REASON{font-family:'Barlow',sans-serif;font-weight:300;font-size:11px;color:var(--MID);margin-top:4px;line-height:1.4;}
+
+.NC-VOTES{text-align:right;}
+.NC-VOTE-COUNT{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px;color:var(--G);line-height:1;}
+.NC-VOTE-LABEL{font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--DIM);letter-spacing:0.15em;}
+
+.NC-VOTE-BTN{
+  padding:6px 14px;background:none;border:1px solid var(--BORDER);
+  color:var(--MID);font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+  cursor:none;transition:all 0.2s;margin-top:6px;display:block;width:100%;text-align:center;
+}
+.NC-VOTE-BTN:hover{border-color:var(--G);color:var(--G);}
+.NC-VOTE-BTN.VOTED{background:var(--G);border-color:var(--G);color:var(--B);}
+
+.NOM-EMPTY{
+  padding:48px 24px;text-align:center;border:1px dashed rgba(255,184,0,0.15);
+  font-family:'Barlow Condensed',sans-serif;font-size:16px;letter-spacing:0.1em;color:var(--DIM);
+}
+
+/* ══ FOOTER ══ */
+footer{
+  padding:36px 48px;border-top:1px solid var(--BORDER);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.F-LOGO{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:16px;letter-spacing:0.22em;}
+.F-LOGO span{color:var(--G);}
+.F-OW{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:0.25em;color:var(--DIM);}
+.F-OW::before{content:'"';}
+.F-OW::after{content:'"';}
+
+/* TOAST */
+.TOAST{
+  position:fixed;bottom:28px;right:28px;z-index:999;
+  padding:14px 22px;background:var(--C);
+  border:1px solid;border-radius:0;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.1em;
+  transform:translateY(60px);opacity:0;transition:all 0.3s ease;pointer-events:none;
+}
+.TOAST.SHOW{transform:translateY(0);opacity:1;}
+.TOAST.SUCCESS{border-color:var(--GR);color:var(--GR);}
+.TOAST.ERROR{border-color:var(--R);color:var(--R);}
+.TOAST.INFO{border-color:var(--G);color:var(--G);}
+
+/* REVEAL */
+.RV{opacity:0;transform:translateY(20px);transition:opacity 0.6s,transform 0.6s;}
+.RV.ON{opacity:1;transform:translateY(0);}
+.D1{transition-delay:0.1s;}.D2{transition-delay:0.2s;}.D3{transition-delay:0.3s;}.D4{transition-delay:0.4s;}
+
+/* SEPARATOR */
+.OW-SEP{
+  display:flex;align-items:center;gap:16px;margin:0 0 24px;
+}
+.OW-SEP::before,.OW-SEP::after{content:'';flex:1;height:1px;background:var(--BORDER);}
+.OW-SEP span{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:0.3em;color:var(--DIM);text-transform:uppercase;white-space:nowrap;}
+
+@media(max-width:1024px){
+  nav,#HERO,#VOTE,#WHY,#NOMINATE,footer{padding-left:24px;padding-right:24px;}
+  .TRADE-GRID{grid-template-columns:1fr 1fr;}
+  .WHY-GRID{grid-template-columns:1fr;}
+  .WHY-LEFT{border-right:none;border-bottom:1px solid var(--BORDER);}
+  .SERVICE-TECH-STRIP{grid-template-columns:1fr;}
+  .STS-COL:first-child{border-right:none;border-bottom:1px solid var(--BORDER);}
+  .NOM-LAYOUT{grid-template-columns:1fr;}
+  .COUNTER-STRIP{flex-wrap:wrap;}
+  .CS-CELL{min-width:50%;}
+}
+@media(max-width:640px){
+  .TRADE-GRID{grid-template-columns:1fr;}
+  .EMAIL-MODULE{grid-template-columns:1fr;}
+  .EMAIL-BTN{border-top:1px solid var(--GBORDER);}
+  .FORM-ROW{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="CUR"></div>
+<div id="CUR2"></div>
+<div id="PROG"></div>
+<div class="TOAST" id="TOAST"></div>
+
+<!-- TICKER -->
+<div class="TICKER">
+  <div class="TICK-INNER">
+    <span class="TI">THE DROP IS LIVE <span class="TI-SEP">/</span></span>
+    <span class="TI">FIRST COME. FIRST SERVED. <span class="TI-SEP">/</span></span>
+    <span class="TI">SERVICE TECHS ONLY <span class="TI-SEP">/</span></span>
+    <span class="TI">ONE OPERATOR PER TRADE PER TERRITORY <span class="TI-SEP">/</span></span>
+    <span class="TI">VOTE FOR THE BEST IN YOUR AREA <span class="TI-SEP">/</span></span>
+    <span class="TI">WE TURN MOST AWAY <span class="TI-SEP">/</span></span>
+    <span class="TI">BECAUSE HOMEOWNERS DESERVE BETTER <span class="TI-SEP">/</span></span>
+    <span class="TI">THE DROP IS LIVE <span class="TI-SEP">/</span></span>
+    <span class="TI">FIRST COME. FIRST SERVED. <span class="TI-SEP">/</span></span>
+    <span class="TI">SERVICE TECHS ONLY <span class="TI-SEP">/</span></span>
+    <span class="TI">ONE OPERATOR PER TRADE PER TERRITORY <span class="TI-SEP">/</span></span>
+    <span class="TI">VOTE FOR THE BEST IN YOUR AREA <span class="TI-SEP">/</span></span>
+    <span class="TI">WE TURN MOST AWAY <span class="TI-SEP">/</span></span>
+    <span class="TI">BECAUSE HOMEOWNERS DESERVE BETTER <span class="TI-SEP">/</span></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="N-LOGO">PRINCE<span>LEADS</span></div>
+  <div class="N-LIVE"><div class="N-DOT"></div>FOUNDING DROP — LIVE NOW</div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="HERO">
+  <div class="STRIPE-BG"></div>
+  <div class="BG-WORD">DROP</div>
+
+  <div class="EYEBROW RV">
+    <div class="EY-TAG">C/O PRINCELEADS™</div>
+    <div class="EY-SLASH">/</div>
+    <div class="EY-TAG">FOUNDING OPERATOR DROP</div>
+    <div class="EY-SLASH">/</div>
+    <div class="EY-TAG">FIRST COME FIRST SERVED</div>
+  </div>
+
+  <div class="DROP-HEADLINE RV D1">
+    DO YOU<br>
+    WANT<br>
+    <span class="GOLD">THIS?</span>
+  </div>
+
+  <!-- LIVE COUNTERS -->
+  <div class="COUNTER-STRIP RV D2">
+    <div class="CS-CELL">
+      <div class="CS-NUM" id="cnt-waitlist">0</div>
+      <div class="CS-LABEL">ON THE WAITLIST</div>
+    </div>
+    <div class="CS-CELL">
+      <div class="CS-NUM" id="cnt-votes">0</div>
+      <div class="CS-LABEL">TOTAL TRADE VOTES</div>
+    </div>
+    <div class="CS-CELL">
+      <div class="CS-NUM" id="cnt-spots">3</div>
+      <div class="CS-LABEL">FOUNDING SPOTS LEFT</div>
+    </div>
+    <div class="CS-CELL">
+      <div class="CS-NUM" id="cnt-nominees">0</div>
+      <div class="CS-LABEL">TECHS NOMINATED</div>
+    </div>
+  </div>
+
+  <!-- EMAIL CAPTURE -->
+  <div class="EMAIL-MODULE RV D3" id="email-module">
+    <input class="EMAIL-INPUT" id="email-input" type="email" placeholder="YOUR EMAIL ADDRESS — LOCK YOUR SPOT" />
+    <button class="EMAIL-BTN" onclick="joinWaitlist()">I WANT IN →</button>
+  </div>
+  <div class="EMAIL-SUCCESS" id="email-success">
+    ✦ YOU'RE ON THE LIST — POSITION #<span id="email-position">1</span> — WE'LL REACH OUT WITHIN 48HRS
+  </div>
+  <div class="EMAIL-NOTE RV D4">"First operators admitted get founding pricing. Once 3 spots per trade fill — price moves to $2,500/mo."</div>
+</section>
+
+<!-- ══ VOTE SECTION ══ -->
+<section id="VOTE">
+  <div class="VOTE-INNER">
+    <div class="SEC-HEAD RV">
+      <div class="SEC-OW">02 / VOTE YOUR TRADE</div>
+      <div class="SEC-TITLE-B">WHICH TRADE<br>NEEDS THIS<br><span class="GHOST">MOST?</span></div>
+      <p class="SEC-SUB">Vote for the service trade you think is most underserved by existing platforms. <strong>The trade with the most votes opens first</strong> — and gets the first Founding Operator spots. One vote per person.</p>
+    </div>
+
+    <div class="TRADE-GRID" id="trade-grid">
+      <!-- filled by JS -->
+    </div>
+
+    <div class="OW-SEP"><span>C/O PRINCELEADS™ — WHY SERVICE TECHS SPECIFICALLY</span></div>
+
+    <div class="RV D2" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+      <div style="background:var(--B);border:1px solid var(--BORDER);padding:24px 20px;">
+        <div style="font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:0.25em;color:var(--G);margin-bottom:10px;">WHY NOT JUST "CONTRACTORS"</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:var(--W);margin-bottom:8px;">SERVICE TECHS ENTER YOUR HOME.</div>
+        <div style="font-family:'Barlow',sans-serif;font-weight:300;font-size:12px;color:var(--MID);line-height:1.7;">An HVAC tech, a plumber, an electrician — they're in your kitchen, your basement, your crawlspace. <strong style="color:var(--W);">The trust required is different.</strong> That's why the vetting has to be different too.</div>
+      </div>
+      <div style="background:var(--B);border:1px solid var(--BORDER);padding:24px 20px;">
+        <div style="font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:0.25em;color:var(--G);margin-bottom:10px;">WHY NOT T-MARK OR ADEMA</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:var(--W);margin-bottom:8px;">THEY MEASURE OUTPUT. WE MEASURE CHARACTER.</div>
+        <div style="font-family:'Barlow',sans-serif;font-weight:300;font-size:12px;color:var(--MID);line-height:1.7;">Certification programs measure technical competency. We measure <strong style="color:var(--W);">how you treat the homeowner</strong> — before, during, and after the job. That gap is where PrinceLeads exists.</div>
+      </div>
+      <div style="background:var(--B);border:1px solid var(--BORDER);padding:24px 20px;">
+        <div style="font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:0.25em;color:var(--G);margin-bottom:10px;">THE REAL STANDARD</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:var(--W);margin-bottom:8px;">EXPERTISE + ETHICS. BOTH REQUIRED.</div>
+        <div style="font-family:'Barlow',sans-serif;font-weight:300;font-size:12px;color:var(--MID);line-height:1.7;">A licensed tech with a record of overcharging doesn't make the cut. An ethical guy with poor reviews doesn't either. <strong style="color:var(--W);">You need both to carry our seal.</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY WE TURN MOST AWAY ══ -->
+<section id="WHY">
+  <div class="RV">
+    <div style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.35em;color:var(--G);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px;">
+      <span style="width:24px;height:1px;background:var(--G);display:inline-block;"></span>
+      03 / WHY WE TURN MOST AWAY
+    </div>
+    <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(48px,8vw,96px);line-height:0.88;letter-spacing:-0.02em;color:var(--W);margin-bottom:64px;">
+      MOST AWAY.<br><span style="color:var(--DIM);">BECAUSE</span><br>HOMEOWNERS<br><span style="color:var(--G);">DESERVE BETTER.</span>
+    </div>
+  </div>
+
+  <div class="WHY-GRID RV D1">
+    <div class="WHY-LEFT">
+      <div class="BECAUSE-LABEL">THE REAL ANSWER</div>
+      <div class="BECAUSE-STATEMENT">
+        We turn most away because the <span class="GOLD">homeowner</span> on the other end of that call deserves a professional who actually gives a damn.
+      </div>
+      <p class="BECAUSE-BODY">
+        Not someone chasing volume. Not someone who disappears after the deposit. Not someone who quotes one price and invoices another.<br><br>
+        <strong>Service technicians enter people's homes.</strong> They work in their basements, their attic, their kitchen. The relationship requires more than a license. It requires integrity, communication, accountability — and the operational discipline to show up, follow through, and stand behind the work.<br><br>
+        <strong>That person is rare.</strong> And they deserve a platform built for them — not one that dilutes their reputation by letting anyone in.
+      </p>
+    </div>
+    <div class="WHY-RIGHT">
+      <div class="REJECT-ROW">
+        <div class="RR-X">✕</div>
+        <div class="RR-BODY">
+          <div class="RR-TITLE">CHASES VOLUME OVER QUALITY</div>
+          <div class="RR-DESC">A tech who takes every job regardless of whether they can deliver is a liability — to the homeowner <strong>and to our network.</strong> We only take operators who can say no to work they shouldn't take.</div>
+        </div>
+      </div>
+      <div class="REJECT-ROW">
+        <div class="RR-X">✕</div>
+        <div class="RR-BODY">
+          <div class="RR-TITLE">INCONSISTENT COMMUNICATION</div>
+          <div class="RR-DESC">Showing up late with no call. Not answering follow-up questions. Disappearing after the job. <strong>Every one of these erodes homeowner trust.</strong> We measure response behavior — not just revenue.</div>
+        </div>
+      </div>
+      <div class="REJECT-ROW">
+        <div class="RR-X">✕</div>
+        <div class="RR-BODY">
+          <div class="RR-TITLE">PRICE DISHONESTY</div>
+          <div class="RR-DESC">Low-ball quotes that balloon on invoice. Surprise charges. <strong>"Standard rate" that isn't standard.</strong> This is the single fastest way to destroy homeowner trust in service trades. Automatic disqualification.</div>
+        </div>
+      </div>
+      <div class="REJECT-ROW">
+        <div class="RR-X">✕</div>
+        <div class="RR-BODY">
+          <div class="RR-TITLE">PATTERN OF UNRESOLVED COMPLAINTS</div>
+          <div class="RR-DESC">One bad review happens. A pattern of BBB complaints, unresolved disputes, or licensing issues is a signal. <strong>We read all of it before admitting anyone.</strong></div>
+        </div>
+      </div>
+      <div class="REJECT-ROW">
+        <div class="RR-X">✕</div>
+        <div class="RR-BODY">
+          <div class="RR-TITLE">DECLINING STANDARDS AFTER ADMISSION</div>
+          <div class="RR-DESC">Admission isn't a hall pass. We track performance weekly. <strong>An operator who degrades gets reviewed — and removed if they don't correct.</strong> The standard is enforced continuously, not once.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GOOD TECH vs BAD TECH -->
+  <div class="SERVICE-TECH-STRIP RV D2">
+    <div class="STS-COL">
+      <div class="STS-LABEL BAD">✕ WHO GETS REJECTED</div>
+      <div class="STS-ITEM"><span class="STS-ICON">✕</span>Arrives without calling ahead</div>
+      <div class="STS-ITEM"><span class="STS-ICON">✕</span>Quotes $400, invoices $900</div>
+      <div class="STS-ITEM"><span class="STS-ICON">✕</span>Upsells unnecessary repairs</div>
+      <div class="STS-ITEM"><span class="STS-ICON">✕</span>Doesn't explain the work done</div>
+      <div class="STS-ITEM"><span class="STS-ICON">✕</span>Ignores follow-up calls</div>
+      <div class="STS-ITEM"><span class="STS-ICON">✕</span>Cuts corners when unsupervised</div>
+      <div class="STS-ITEM"><span class="STS-ICON">✕</span>Has 3 unresolved BBB complaints</div>
+      <div class="STS-ITEM"><span class="STS-ICON">✕</span>Treats the job as a transaction</div>
+    </div>
+    <div class="STS-COL">
+      <div class="STS-LABEL GOOD">✦ WHO CARRIES THE SEAL</div>
+      <div class="STS-ITEM"><span class="STS-ICON" style="color:var(--GR);">✦</span>Texts before arrival. Every time.</div>
+      <div class="STS-ITEM"><span class="STS-ICON" style="color:var(--GR);">✦</span>Written quote upfront. No surprises.</div>
+      <div class="STS-ITEM"><span class="STS-ICON" style="color:var(--GR);">✦</span>Explains what's wrong and why</div>
+      <div class="STS-ITEM"><span class="STS-ICON" style="color:var(--GR);">✦</span>Stands behind the work with a guarantee</div>
+      <div class="STS-ITEM"><span class="STS-ICON" style="color:var(--GR);">✦</span>Responds to follow-ups within the hour</div>
+      <div class="STS-ITEM"><span class="STS-ICON" style="color:var(--GR);">✦</span>Does the job right even when no one's watching</div>
+      <div class="STS-ITEM"><span class="STS-ICON" style="color:var(--GR);">✦</span>Has documented satisfied client history</div>
+      <div class="STS-ITEM"><span class="STS-ICON" style="color:var(--GR);">✦</span>Treats every home like it's their mother's</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NOMINATE ══ -->
+<section id="NOMINATE">
+  <div style="position:relative;z-index:1;">
+    <div class="RV" style="margin-bottom:56px;">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.35em;color:var(--G);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px;">
+        <span style="width:24px;height:1px;background:var(--G);display:inline-block;"></span>
+        04 / NOMINATE A TECHNICIAN
+      </div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(48px,8vw,96px);line-height:0.88;letter-spacing:-0.02em;color:var(--W);">
+        KNOW A TECH<br>WHO <span style="color:var(--G);">EARNS THIS?</span>
+      </div>
+      <p style="font-family:'Barlow',sans-serif;font-weight:300;font-size:14px;color:var(--MID);line-height:1.75;max-width:560px;margin-top:16px;">
+        If you know a service technician who delivers at the standard we're describing — nominate them. We review every submission. The community votes. <strong style="color:var(--W);">The best-voted nominees get a direct invitation to apply.</strong>
+      </p>
+    </div>
+
+    <div class="NOM-LAYOUT">
+      <!-- FORM -->
+      <div class="NOM-FORM RV D1">
+        <div class="FORM-ROW">
+          <div class="FORM-FIELD">
+            <label class="F-LABEL">Tech / Business Name</label>
+            <input class="F-INPUT" id="nom-name" placeholder="e.g. Mike's HVAC">
+          </div>
+          <div class="FORM-FIELD">
+            <label class="F-LABEL">Trade</label>
+            <select class="F-SELECT" id="nom-trade">
+              <option value="">Select trade...</option>
+              <option>HVAC</option>
+              <option>Plumbing</option>
+              <option>Electrical</option>
+              <option>Roofing</option>
+              <option>Appliance Repair</option>
+              <option>General Contracting</option>
+              <option>Pest Control</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="FORM-ROW">
+          <div class="FORM-FIELD">
+            <label class="F-LABEL">City / Area</label>
+            <input class="F-INPUT" id="nom-city" placeholder="e.g. Buffalo, NY">
+          </div>
+          <div class="FORM-FIELD">
+            <label class="F-LABEL">Their Website or Phone</label>
+            <input class="F-INPUT" id="nom-contact" placeholder="Optional — helps us verify">
+          </div>
+        </div>
+        <div class="FORM-FIELD">
+          <label class="F-LABEL">Why do they deserve this? (Be specific)</label>
+          <textarea class="F-TEXTAREA" id="nom-reason" placeholder="e.g. Mike showed up on time, explained exactly what was wrong, charged what he quoted, and followed up 3 days later to make sure everything was still working. That's rare."></textarea>
+        </div>
+        <div class="FORM-FIELD">
+          <label class="F-LABEL">Your Email (so we can update you)</label>
+          <input class="F-INPUT" id="nom-email" type="email" placeholder="your@email.com">
+        </div>
+        <button class="BTN-SUBMIT" onclick="submitNominee()">SUBMIT NOMINATION →</button>
+      </div>
+
+      <!-- NOMINEE LIST -->
+      <div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.25em;color:var(--G);margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+          <span>CURRENT NOMINEES — RANKED BY VOTES</span>
+          <span id="nom-count" style="color:var(--DIM);">0 SUBMITTED</span>
+        </div>
+        <div class="NOM-LIST" id="nom-list">
+          <div class="NOM-EMPTY" id="nom-empty">"NO NOMINATIONS YET — BE THE FIRST TO SUBMIT A TECH WHO EARNS THIS."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="F-LOGO">PRINCE<span>LEADS</span></div>
+  <div class="F-OW">NOT A LEAD GEN. NOT A PLATFORM. A STANDARD.</div>
+  <div style="font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:0.2em;color:var(--DIM);">C/O PRINCELEADS™ / THE DROP / FOUNDING OPERATORS ONLY</div>
+</footer>
+
+<script>
+// ── CURSOR
+const CUR = document.getElementById('CUR');
+const CUR2 = document.getElementById('CUR2');
+let mx=0,my=0;
+document.addEventListener('mousemove', e => {
+  mx=e.clientX; my=e.clientY;
+  CUR.style.left=(mx-4)+'px'; CUR.style.top=(my-4)+'px';
+  CUR2.style.left=(mx-12)+'px'; CUR2.style.top=(my-12)+'px';
+});
+document.querySelectorAll('button,input,select,textarea').forEach(el=>{
+  el.addEventListener('mouseenter',()=>CUR.style.transform='scale(2.5)');
+  el.addEventListener('mouseleave',()=>CUR.style.transform='scale(1)');
+});
+
+// ── SCROLL
+window.addEventListener('scroll',()=>{
+  const pct = window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+  document.getElementById('PROG').style.width=pct+'%';
+});
+
+// ── REVEAL
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('ON'); });
+},{threshold:0.08});
+document.querySelectorAll('.RV').forEach(el=>obs.observe(el));
+
+// ── TOAST
+function toast(msg, type='info'){
+  const t = document.getElementById('TOAST');
+  t.textContent=msg; t.className='TOAST SHOW '+type.toUpperCase();
+  setTimeout(()=>t.classList.remove('SHOW'),3200);
+}
+
+// ── PERSISTENT STATE (storage API)
+const STATE = {
+  waitlist: [],
+  tradeVotes: { HVAC:0, Plumbing:0, Electrical:0, Roofing:0, 'Appliance Repair':0, 'General Contracting':0 },
+  nominees: [],
+  userVotedTrade: null,
+  userVotedNominees: [],
+  userOnWaitlist: false,
+};
+
+async function loadState(){
+  try {
+    const r = await window.storage.get('pl-drop-state', true);
+    if(r && r.value){
+      const d = JSON.parse(r.value);
+      Object.assign(STATE, d);
+    }
+  } catch(e){ /* first load */ }
+  render();
+}
+
+async function saveState(){
+  try {
+    await window.storage.set('pl-drop-state', JSON.stringify(STATE), true);
+  } catch(e){}
+}
+
+// ── COUNTERS
+function updateCounters(){
+  document.getElementById('cnt-waitlist').textContent = STATE.waitlist.length;
+  const totalVotes = Object.values(STATE.tradeVotes).reduce((a,b)=>a+b,0);
+  document.getElementById('cnt-votes').textContent = totalVotes;
+  const spotsLeft = Math.max(0, 3 - Math.floor(STATE.waitlist.length/3));
+  document.getElementById('cnt-spots').textContent = spotsLeft;
+  document.getElementById('cnt-nominees').textContent = STATE.nominees.length;
+  document.getElementById('nom-count').textContent = STATE.nominees.length + ' SUBMITTED';
+}
+
+// ── WAITLIST
+function joinWaitlist(){
+  const email = document.getElementById('email-input').value.trim();
+  if(!email || !email.includes('@')){ toast('Enter a valid email address','error'); return; }
+  if(STATE.waitlist.includes(email)){ toast('You\'re already on the list','info'); return; }
+  STATE.waitlist.push(email);
+  STATE.userOnWaitlist = true;
+  saveState();
+  document.getElementById('email-module').style.display='none';
+  const suc = document.getElementById('email-success');
+  document.getElementById('email-position').textContent = STATE.waitlist.length;
+  suc.style.display='block';
+  updateCounters();
+  toast('✦ POSITION #'+STATE.waitlist.length+' LOCKED','success');
+}
+
+// ── TRADES CONFIG
+const TRADES = [
+  { id:'HVAC', icon:'🌡️', label:'HVAC', sub:'Heating, Cooling, Air Quality' },
+  { id:'Plumbing', icon:'🔧', label:'PLUMBING', sub:'Pipes, Water, Gas Lines' },
+  { id:'Electrical', icon:'⚡', label:'ELECTRICAL', sub:'Wiring, Panels, Fixtures' },
+  { id:'Roofing', icon:'🏠', label:'ROOFING', sub:'Repair, Replacement, Gutters' },
+  { id:'Appliance Repair', icon:'🔩', label:'APPLIANCE REPAIR', sub:'Washers, Dryers, Ovens, HVAC Units' },
+  { id:'General Contracting', icon:'🏗️', label:'GENERAL CONTRACTING', sub:'Remodels, Additions, Builds' },
+];
+
+// ── RENDER TRADE GRID
+function renderTrades(){
+  const total = Object.values(STATE.tradeVotes).reduce((a,b)=>a+b,0)||1;
+  const grid = document.getElementById('trade-grid');
+  grid.innerHTML = '';
+  TRADES.forEach(tr=>{
+    const votes = STATE.tradeVotes[tr.id]||0;
+    const pct = Math.round((votes/total)*100);
+    const voted = STATE.userVotedTrade === tr.id;
+    const card = document.createElement('div');
+    card.className = 'TRADE-CARD' + (voted?' VOTED':'');
+    card.innerHTML = `
+      <span class="TC-ICON">${tr.icon}</span>
+      <div class="TC-TRADE">${tr.label}</div>
+      <div class="TC-SUB">${tr.sub}</div>
+      <div class="VOTE-BAR-WRAP">
+        <div class="VB-TRACK"><div class="VB-FILL" style="width:${pct}%"></div></div>
+        <div class="VB-NUMS"><span class="VB-COUNT">${votes}</span><span class="VB-PCT">${pct}%</span></div>
+      </div>
+      <button class="VOTE-BTN ${voted?'VOTED':''}" onclick="voteTrade('${tr.id}')">${voted?'✦ VOTED':'VOTE THIS TRADE'}</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function voteTrade(tradeId){
+  if(STATE.userVotedTrade && STATE.userVotedTrade !== tradeId){
+    // change vote
+    STATE.tradeVotes[STATE.userVotedTrade] = Math.max(0,(STATE.tradeVotes[STATE.userVotedTrade]||1)-1);
+  }
+  if(STATE.userVotedTrade === tradeId){
+    toast('Already voted for '+tradeId,'info'); return;
+  }
+  STATE.tradeVotes[tradeId] = (STATE.tradeVotes[tradeId]||0)+1;
+  STATE.userVotedTrade = tradeId;
+  saveState();
+  renderTrades();
+  updateCounters();
+  toast('✦ VOTE CAST FOR '+tradeId.toUpperCase(),'success');
+}
+
+// ── NOMINEES
+function renderNominees(){
+  const list = document.getElementById('nom-list');
+  const empty = document.getElementById('nom-empty');
+  const sorted = [...STATE.nominees].sort((a,b)=>b.votes-a.votes);
+  if(sorted.length===0){ empty.style.display='block'; return; }
+  empty.style.display='none';
+  list.innerHTML='';
+  sorted.forEach((nom,i)=>{
+    const voted = STATE.userVotedNominees.includes(nom.id);
+    const card = document.createElement('div');
+    card.className='NOM-CARD';
+    card.innerHTML=`
+      <div class="NC-RANK ${i<3?'TOP':''}">${i<3?'♔':'#'}${i+1}</div>
+      <div class="NC-INFO">
+        <div class="NC-NAME">${nom.name}</div>
+        <div class="NC-TRADE">${nom.trade} · ${nom.city}</div>
+        <div class="NC-REASON">"${nom.reason.slice(0,80)}${nom.reason.length>80?'...':''}"</div>
+      </div>
+      <div class="NC-VOTES">
+        <div class="NC-VOTE-COUNT">${nom.votes}</div>
+        <div class="NC-VOTE-LABEL">VOTES</div>
+        <button class="NC-VOTE-BTN ${voted?'VOTED':''}" onclick="voteNominee('${nom.id}')">${voted?'✦ VOTED':'+ VOTE'}</button>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function voteNominee(id){
+  if(STATE.userVotedNominees.includes(id)){ toast('Already voted for this nominee','info'); return; }
+  const nom = STATE.nominees.find(n=>n.id===id);
+  if(!nom) return;
+  nom.votes++;
+  STATE.userVotedNominees.push(id);
+  saveState();
+  renderNominees();
+  updateCounters();
+  toast('✦ VOTE CAST — HELPING THEM GET NOTICED','success');
+}
+
+function submitNominee(){
+  const name = document.getElementById('nom-name').value.trim();
+  const trade = document.getElementById('nom-trade').value;
+  const city = document.getElementById('nom-city').value.trim();
+  const reason = document.getElementById('nom-reason').value.trim();
+  const email = document.getElementById('nom-email').value.trim();
+
+  if(!name){ toast('Add their name or business','error'); return; }
+  if(!trade){ toast('Select their trade','error'); return; }
+  if(!reason || reason.length < 20){ toast('Tell us why they deserve it (20+ chars)','error'); return; }
+
+  // Check duplicate
+  const dup = STATE.nominees.find(n=>n.name.toLowerCase()===name.toLowerCase());
+  if(dup){ toast(name+' is already nominated — go vote for them!','info'); return; }
+
+  const nominee = {
+    id: 'nom_'+Date.now(),
+    name, trade, city: city||'Location not specified',
+    reason, email, votes: 1,
+    submitted: new Date().toISOString()
+  };
+  STATE.nominees.push(nominee);
+  STATE.userVotedNominees.push(nominee.id);
+  saveState();
+
+  // Clear form
+  ['nom-name','nom-city','nom-contact','nom-reason','nom-email'].forEach(id=>{
+    document.getElementById(id).value='';
+  });
+  document.getElementById('nom-trade').value='';
+
+  renderNominees();
+  updateCounters();
+  toast('✦ '+name+' NOMINATED — 1 VOTE CAST','success');
+}
+
+// ── FULL RENDER
+function render(){
+  updateCounters();
+  renderTrades();
+  renderNominees();
+
+  // restore waitlist state
+  if(STATE.userOnWaitlist){
+    document.getElementById('email-module').style.display='none';
+    document.getElementById('email-position').textContent=STATE.waitlist.length;
+    document.getElementById('email-success').style.display='block';
+  }
+}
+
+// ── INIT
+loadState();
+
+// Animate counters up on load
+setTimeout(()=>{
+  document.querySelectorAll('.CS-NUM').forEach(el=>{
+    const target = parseInt(el.textContent)||0;
+    if(target===0) return;
+    let current=0;
+    const step = Math.max(1,Math.floor(target/20));
+    const interval = setInterval(()=>{
+      current = Math.min(target, current+step);
+      el.textContent = current;
+      if(current>=target) clearInterval(interval);
+    },40);
+  });
+},400);
+</script>
+</body>
+</html>
