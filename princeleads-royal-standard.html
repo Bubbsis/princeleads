@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrinceLeads — The Royal Standard</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,300;0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,300;1,6..96,400;1,6..96,700&family=Cinzel:wght@400;600;700;900&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --obsidian:#080705;
+  --deep:#0F0D0A;
+  --surface:#161410;
+  --card:#1E1B15;
+  --lift:#26221A;
+  --gold:#C8952A;
+  --gold2:#DBA63A;
+  --gold3:#EEC15A;
+  --gold4:#F5D880;
+  --cream:#F0E8D5;
+  --warm:#C4B89A;
+  --muted:#7A7060;
+  --dim:#3E3A30;
+  --border:rgba(200,149,42,0.18);
+  --border2:rgba(200,149,42,0.08);
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--obsidian);
+  color:var(--cream);
+  font-family:'DM Mono',monospace;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CURSOR */
+.royal-cursor{
+  position:fixed;width:6px;height:6px;
+  background:var(--gold3);
+  border-radius:50%;
+  pointer-events:none;z-index:9999;
+  box-shadow:0 0 10px 2px rgba(200,149,42,0.4);
+  transition:transform 0.15s;
+}
+.royal-cursor-ring{
+  position:fixed;width:32px;height:32px;
+  border:1px solid rgba(200,149,42,0.35);
+  border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transition:left 0.07s,top 0.07s,width 0.3s,height 0.3s,border-color 0.3s;
+}
+body:has(a:hover) .royal-cursor-ring,
+body:has(button:hover) .royal-cursor-ring{
+  width:48px;height:48px;
+  border-color:rgba(200,149,42,0.7);
+}
+
+/* GRAIN */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1000;
+}
+
+/* ═══════════ NAVIGATION ═══════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 64px;
+  height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(8,7,5,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-seal{
+  display:flex;align-items:center;gap:16px;
+}
+
+.seal-mark{
+  width:44px;height:44px;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+  position:relative;
+}
+
+.seal-mark::before{
+  content:'';
+  position:absolute;inset:3px;
+  border:1px solid rgba(200,149,42,0.1);
+}
+
+.nav-wordmark{
+  display:flex;flex-direction:column;
+}
+
+.nav-name{
+  font-family:'Cinzel',serif;
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:0.2em;
+  color:var(--gold2);
+  line-height:1;
+}
+
+.nav-sub{
+  font-size:8px;
+  letter-spacing:0.35em;
+  color:var(--muted);
+  text-transform:uppercase;
+  margin-top:3px;
+}
+
+.nav-links{
+  display:flex;gap:36px;align-items:center;
+}
+
+.nav-link{
+  font-size:9px;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-decoration:none;
+  transition:color 0.2s;
+  cursor:none;
+}
+
+.nav-link:hover{color:var(--gold2);}
+
+.nav-apply{
+  padding:11px 24px;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--gold2);
+  font-family:'DM Mono',monospace;
+  font-size:9px;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  cursor:none;
+  transition:all 0.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.nav-apply::before{
+  content:'';
+  position:absolute;inset:0;
+  background:var(--gold);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 0.3s ease;
+}
+
+.nav-apply:hover::before{transform:scaleX(1);}
+.nav-apply span{position:relative;transition:color 0.3s;}
+.nav-apply:hover span{color:var(--obsidian);}
+
+
+/* ═══════════ HERO ═══════════ */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  padding:0 64px 80px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* LARGE BACKGROUND CROWN */
+.hero-bg-crown{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-52%);
+  font-size:min(70vw,700px);
+  line-height:1;
+  color:rgba(200,149,42,0.028);
+  pointer-events:none;
+  user-select:none;
+  font-family:'Cinzel',serif;
+  white-space:nowrap;
+}
+
+/* DECORATIVE LINES */
+.hero-lines{
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  pointer-events:none;
+}
+
+.hero-lines::before{
+  content:'';
+  position:absolute;
+  left:64px;top:72px;bottom:0;
+  width:1px;
+  background:linear-gradient(to bottom,transparent,var(--border) 20%,var(--border) 80%,transparent);
+}
+
+.hero-lines::after{
+  content:'';
+  position:absolute;
+  right:64px;top:72px;bottom:0;
+  width:1px;
+  background:linear-gradient(to bottom,transparent,var(--border) 20%,var(--border) 80%,transparent);
+}
+
+/* HERO CONTENT */
+.hero-eyebrow{
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:32px;
+}
+
+.hero-eyebrow-line{
+  width:48px;height:1px;
+  background:var(--gold);
+}
+
+.hero-eyebrow-text{
+  font-size:9px;
+  letter-spacing:0.45em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+
+.hero-title{
+  font-family:'Bodoni Moda',serif;
+  font-size:clamp(52px,8vw,120px);
+  font-weight:900;
+  line-height:0.9;
+  color:var(--cream);
+  margin-bottom:32px;
+  position:relative;
+}
+
+.hero-title em{
+  font-style:italic;
+  color:var(--gold2);
+  display:block;
+}
+
+.hero-title .title-ruled{
+  display:flex;align-items:center;gap:20px;
+}
+
+.title-rule{
+  flex:1;height:1px;
+  background:linear-gradient(to right,var(--border),transparent);
+  max-width:200px;
+}
+
+.hero-columns{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:64px;
+  margin-top:16px;
+}
+
+.hero-statement{
+  font-family:'Bodoni Moda',serif;
+  font-size:clamp(16px,1.8vw,22px);
+  font-weight:300;
+  font-style:italic;
+  color:var(--warm);
+  line-height:1.6;
+  border-left:2px solid var(--gold);
+  padding-left:24px;
+}
+
+.hero-right{
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  gap:16px;
+}
+
+.hero-credentials{
+  display:flex;gap:32px;
+}
+
+.cred-item{display:flex;flex-direction:column;gap:4px;}
+
+.cred-num{
+  font-family:'Cinzel',serif;
+  font-size:28px;
+  font-weight:700;
+  color:var(--gold2);
+  letter-spacing:0.05em;
+  line-height:1;
+}
+
+.cred-label{
+  font-size:9px;
+  letter-spacing:0.2em;
+  color:var(--muted);
+  text-transform:uppercase;
+  line-height:1.4;
+}
+
+.hero-cta-row{
+  display:flex;gap:12px;margin-top:8px;
+}
+
+.btn-royal{
+  padding:14px 32px;
+  background:var(--gold);
+  border:none;
+  color:var(--obsidian);
+  font-family:'DM Mono',monospace;
+  font-size:9px;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  font-weight:500;
+  cursor:none;
+  transition:background 0.2s,transform 0.1s;
+  position:relative;
+  overflow:hidden;
+}
+
+.btn-royal::after{
+  content:'';
+  position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);
+  transition:left 0.5s;
+}
+
+.btn-royal:hover{background:var(--gold2);}
+.btn-royal:hover::after{left:100%;}
+
+.btn-ghost{
+  padding:14px 32px;
+  background:none;
+  border:1px solid var(--border);
+  color:var(--muted);
+  font-family:'DM Mono',monospace;
+  font-size:9px;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  cursor:none;
+  transition:all 0.2s;
+}
+
+.btn-ghost:hover{border-color:var(--gold2);color:var(--gold2);}
+
+/* SCROLL INDICATOR */
+.scroll-indicator{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+
+.scroll-line{
+  width:1px;height:48px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse{
+  0%,100%{opacity:0.3;}50%{opacity:1;}
+}
+
+.scroll-text{
+  font-size:8px;
+  letter-spacing:0.3em;
+  color:var(--muted);
+  text-transform:uppercase;
+  writing-mode:vertical-rl;
+}
+
+/* ═══════════ MANIFESTO BAND ═══════════ */
+.manifesto-band{
+  padding:80px 64px;
+  background:var(--gold);
+  position:relative;
+  overflow:hidden;
+}
+
+.manifesto-band::before{
+  content:'ROYAL STANDARD';
+  position:absolute;
+  right:-40px;top:50%;transform:translateY(-50%);
+  font-family:'Cinzel',serif;
+  font-size:min(15vw,160px);
+  font-weight:900;
+  color:rgba(8,7,5,0.08);
+  white-space:nowrap;
+  pointer-events:none;
+  letter-spacing:0.1em;
+}
+
+.manifesto-inner{
+  max-width:900px;
+  margin:0 auto;
+  text-align:center;
+}
+
+.manifesto-label{
+  font-size:8px;
+  letter-spacing:0.5em;
+  text-transform:uppercase;
+  color:rgba(8,7,5,0.5);
+  margin-bottom:20px;
+}
+
+.manifesto-text{
+  font-family:'Bodoni Moda',serif;
+  font-size:clamp(22px,3.5vw,42px);
+  font-weight:700;
+  font-style:italic;
+  color:var(--obsidian);
+  line-height:1.3;
+  margin-bottom:20px;
+}
+
+.manifesto-sub{
+  font-size:11px;
+  color:rgba(8,7,5,0.55);
+  letter-spacing:0.15em;
+  line-height:1.7;
+  max-width:600px;
+  margin:0 auto;
+}
+
+/* ═══════════ WHY SECTION ═══════════ */
+.why-section{
+  padding:120px 64px;
+  position:relative;
+}
+
+.why-section::before{
+  content:'';
+  position:absolute;
+  left:64px;right:64px;top:0;
+  height:1px;
+  background:linear-gradient(to right,transparent,var(--border),transparent);
+}
+
+.section-eyebrow{
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:20px;
+}
+
+.section-eyebrow-line{
+  width:32px;height:1px;background:var(--gold);
+}
+
+.section-eyebrow-text{
+  font-size:8px;letter-spacing:0.45em;
+  color:var(--gold);text-transform:uppercase;
+}
+
+.section-title{
+  font-family:'Bodoni Moda',serif;
+  font-size:clamp(36px,5vw,64px);
+  font-weight:900;
+  color:var(--cream);
+  line-height:1;
+  margin-bottom:16px;
+}
+
+.section-title em{font-style:italic;color:var(--gold2);}
+
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border);
+  margin-top:64px;
+  border:1px solid var(--border);
+}
+
+.why-card{
+  background:var(--deep);
+  padding:40px 32px;
+  position:relative;
+  overflow:hidden;
+  transition:background 0.3s;
+}
+
+.why-card:hover{background:var(--surface);}
+
+.why-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(to right,var(--gold),transparent);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 0.4s ease;
+}
+
+.why-card:hover::before{transform:scaleX(1);}
+
+.why-num{
+  font-family:'Cinzel',serif;
+  font-size:64px;
+  font-weight:900;
+  color:rgba(200,149,42,0.08);
+  line-height:1;
+  margin-bottom:16px;
+  letter-spacing:0.05em;
+}
+
+.why-icon{
+  font-size:24px;
+  margin-bottom:12px;
+  display:block;
+}
+
+.why-title{
+  font-family:'Bodoni Moda',serif;
+  font-size:20px;
+  font-weight:700;
+  color:var(--cream);
+  margin-bottom:12px;
+  line-height:1.2;
+}
+
+.why-body{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.75;
+}
+
+.why-body strong{color:var(--gold2);}
+
+/* ═══════════ VS SECTION ═══════════ */
+.vs-section{
+  padding:120px 64px;
+  background:var(--surface);
+  position:relative;
+}
+
+.vs-table{
+  margin-top:64px;
+  border:1px solid var(--border);
+  overflow:hidden;
+}
+
+.vs-header-row{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+}
+
+.vs-th{
+  padding:16px 24px;
+  font-size:9px;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--muted);
+  border-right:1px solid var(--border);
+}
+
+.vs-th:last-child{border-right:none;}
+.vs-th.ours{color:var(--gold);background:rgba(200,149,42,0.05);}
+
+.vs-row{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  border-bottom:1px solid rgba(200,149,42,0.06);
+  transition:background 0.2s;
+}
+
+.vs-row:last-child{border-bottom:none;}
+.vs-row:hover{background:rgba(200,149,42,0.02);}
+
+.vs-cell{
+  padding:18px 24px;
+  font-size:12px;
+  color:var(--muted);
+  border-right:1px solid rgba(200,149,42,0.06);
+  display:flex;align-items:center;gap:8px;
+}
+
+.vs-cell:last-child{border-right:none;}
+.vs-cell.feature-name{color:var(--warm);font-size:13px;}
+.vs-cell.ours{background:rgba(200,149,42,0.04);color:var(--cream);}
+
+.check-yes{color:var(--gold2);font-size:14px;}
+.check-no{color:var(--dim);font-size:14px;}
+.check-partial{color:#8B7A40;font-size:14px;}
+
+/* ═══════════ PRODUCTS SECTION ═══════════ */
+.products-section{
+  padding:120px 64px;
+}
+
+.products-section::before{
+  content:'';
+  display:block;
+  width:100%;height:1px;
+  background:linear-gradient(to right,transparent,var(--border),transparent);
+  margin-bottom:120px;
+}
+
+.products-intro{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  margin-bottom:80px;
+  align-items:end;
+}
+
+.products-intro-left{}
+.products-intro-right{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.85;
+  padding-bottom:4px;
+}
+
+.products-intro-right strong{color:var(--gold2);}
+
+/* PRODUCT CARDS */
+.product-stack{
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+
+.product-card{
+  background:var(--deep);
+  display:grid;
+  grid-template-columns:280px 1fr auto;
+  gap:0;
+  transition:background 0.3s;
+  overflow:hidden;
+}
+
+.product-card:hover{background:var(--surface);}
+
+.product-card-left{
+  padding:40px 36px;
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.product-tier-tag{
+  font-size:8px;
+  letter-spacing:0.35em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:12px;
+}
+
+.product-name{
+  font-family:'Cinzel',serif;
+  font-size:18px;
+  font-weight:700;
+  color:var(--gold2);
+  letter-spacing:0.1em;
+  margin-bottom:4px;
+}
+
+.product-tagline{
+  font-family:'Bodoni Moda',serif;
+  font-size:13px;
+  font-style:italic;
+  color:var(--warm);
+  line-height:1.5;
+}
+
+.product-price{
+  margin-top:24px;
+}
+
+.product-price-amount{
+  font-family:'Cinzel',serif;
+  font-size:30px;
+  font-weight:700;
+  color:var(--gold2);
+  line-height:1;
+}
+
+.product-price-period{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:2px;
+  letter-spacing:0.1em;
+}
+
+.product-card-main{
+  padding:40px 40px;
+}
+
+.product-what-label{
+  font-size:8px;
+  letter-spacing:0.35em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+
+.product-features{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.pf-item{
+  display:flex;gap:10px;align-items:flex-start;
+  font-size:11px;color:var(--warm);
+  line-height:1.5;
+}
+
+.pf-item::before{
+  content:'→';
+  color:var(--gold);
+  flex-shrink:0;
+  margin-top:1px;
+}
+
+.product-why{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.7;
+  padding-top:16px;
+  border-top:1px solid var(--border2);
+  font-style:italic;
+  font-family:'Bodoni Moda',serif;
+}
+
+.product-card-right{
+  padding:40px 32px;
+  border-left:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-width:200px;
+}
+
+.product-badge{
+  display:inline-block;
+  padding:5px 12px;
+  border:1px solid;
+  font-size:8px;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  width:fit-content;
+}
+
+.badge-founding{border-color:var(--gold);color:var(--gold);}
+.badge-standard{border-color:#6B9FD4;color:#6B9FD4;}
+.badge-elite{border-color:#9B6BD4;color:#9B6BD4;}
+.badge-king{border-color:var(--gold3);color:var(--gold3);background:rgba(200,149,42,0.05);}
+
+.product-access-btn{
+  margin-top:auto;
+  padding:12px 20px;
+  background:none;
+  border:1px solid var(--border);
+  color:var(--muted);
+  font-family:'DM Mono',monospace;
+  font-size:9px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  cursor:none;
+  width:100%;
+  transition:all 0.2s;
+  text-align:center;
+}
+
+.product-access-btn:hover{border-color:var(--gold2);color:var(--gold2);}
+
+.product-card.featured .product-card-left{
+  background:rgba(200,149,42,0.04);
+}
+
+.product-card.featured .product-access-btn{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:var(--obsidian);
+  font-weight:500;
+}
+
+.product-card.featured .product-access-btn:hover{
+  background:var(--gold2);
+}
+
+/* ═══════════ VETTING SECTION ═══════════ */
+.vetting-section{
+  padding:120px 64px;
+  background:var(--surface);
+  position:relative;
+  overflow:hidden;
+}
+
+.vetting-section::before{
+  content:'SELECT';
+  position:absolute;
+  right:-60px;top:50%;transform:translateY(-50%);
+  font-family:'Cinzel',serif;
+  font-size:min(18vw,200px);
+  font-weight:900;
+  color:rgba(200,149,42,0.03);
+  pointer-events:none;
+  letter-spacing:0.2em;
+}
+
+.vetting-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:start;
+}
+
+.vetting-left{}
+
+.vetting-philosophy{
+  font-family:'Bodoni Moda',serif;
+  font-size:clamp(18px,2vw,24px);
+  font-weight:400;
+  font-style:italic;
+  color:var(--warm);
+  line-height:1.6;
+  margin-top:32px;
+  padding-left:24px;
+  border-left:2px solid var(--gold);
+}
+
+.vetting-body{
+  margin-top:28px;
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.85;
+  max-width:460px;
+}
+
+.vetting-body strong{color:var(--gold2);}
+
+.vetting-criteria{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  margin-top:32px;
+}
+
+.criterion{
+  display:flex;gap:16px;
+  padding:20px 22px;
+  background:var(--card);
+  border:1px solid var(--border);
+  transition:border-color 0.2s,background 0.2s;
+}
+
+.criterion:hover{
+  border-color:var(--gold);
+  background:rgba(200,149,42,0.03);
+}
+
+.crit-icon{
+  font-size:22px;
+  flex-shrink:0;
+  margin-top:2px;
+}
+
+.crit-body{}
+
+.crit-title{
+  font-family:'Bodoni Moda',serif;
+  font-size:16px;
+  font-weight:700;
+  color:var(--cream);
+  margin-bottom:4px;
+}
+
+.crit-desc{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.crit-desc strong{color:var(--warm);}
+
+/* ═══════════ COVENANT SECTION ═══════════ */
+.covenant-section{
+  padding:140px 64px;
+  position:relative;
+}
+
+.covenant-center{
+  text-align:center;
+  max-width:760px;
+  margin:0 auto;
+}
+
+.covenant-ornament{
+  font-size:32px;
+  color:var(--gold);
+  display:block;
+  margin-bottom:24px;
+}
+
+.covenant-title{
+  font-family:'Bodoni Moda',serif;
+  font-size:clamp(36px,5vw,72px);
+  font-weight:900;
+  color:var(--cream);
+  line-height:1;
+  margin-bottom:24px;
+}
+
+.covenant-title em{font-style:italic;color:var(--gold2);}
+
+.covenant-body{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.9;
+  margin-bottom:40px;
+}
+
+.covenant-pledges{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  margin-top:48px;
+  text-align:left;
+}
+
+.pledge{
+  background:var(--deep);
+  padding:28px 24px;
+  transition:background 0.2s;
+}
+
+.pledge:hover{background:var(--surface);}
+
+.pledge-icon{font-size:20px;margin-bottom:10px;display:block;}
+
+.pledge-title{
+  font-family:'Bodoni Moda',serif;
+  font-size:15px;
+  font-weight:700;
+  color:var(--cream);
+  margin-bottom:6px;
+}
+
+.pledge-body{
+  font-size:10px;
+  color:var(--muted);
+  line-height:1.65;
+}
+
+/* ═══════════ APPLY SECTION ═══════════ */
+.apply-section{
+  padding:120px 64px;
+  background:var(--deep);
+  position:relative;
+  overflow:hidden;
+}
+
+.apply-section::before{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(200,149,42,0.06) 0%,transparent 65%);
+}
+
+.apply-inner{
+  max-width:680px;
+  margin:0 auto;
+  text-align:center;
+  position:relative;
+}
+
+.apply-seal{
+  width:80px;height:80px;
+  border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 32px;
+  font-size:36px;
+  position:relative;
+}
+
+.apply-seal::before,.apply-seal::after{
+  content:'';
+  position:absolute;
+  border:1px solid rgba(200,149,42,0.2);
+}
+
+.apply-seal::before{inset:-6px;}
+.apply-seal::after{inset:-12px;}
+
+.apply-title{
+  font-family:'Cinzel',serif;
+  font-size:clamp(28px,4vw,52px);
+  font-weight:700;
+  color:var(--cream);
+  letter-spacing:0.08em;
+  line-height:1.1;
+  margin-bottom:20px;
+}
+
+.apply-body{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.8;
+  margin-bottom:36px;
+}
+
+.apply-warning{
+  display:inline-block;
+  padding:12px 24px;
+  border:1px solid rgba(200,149,42,0.25);
+  font-size:10px;
+  letter-spacing:0.15em;
+  color:var(--muted);
+  font-style:italic;
+  margin-bottom:32px;
+}
+
+.apply-warning strong{color:var(--gold2);}
+
+.apply-btns{
+  display:flex;gap:12px;justify-content:center;
+}
+
+/* ═══════════ FOOTER ═══════════ */
+footer{
+  padding:48px 64px;
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+
+.footer-brand{
+  font-family:'Cinzel',serif;
+  font-size:18px;
+  font-weight:700;
+  color:var(--gold2);
+  letter-spacing:0.15em;
+}
+
+.footer-tagline{
+  font-size:9px;
+  color:var(--dim);
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+}
+
+.footer-mark{
+  font-size:11px;
+  color:var(--dim);
+  letter-spacing:0.1em;
+}
+
+/* ═══════════ ANIMATIONS ═══════════ */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+.hero-eyebrow{animation:fadeUp 0.8s 0.2s both;}
+.hero-title{animation:fadeUp 0.8s 0.4s both;}
+.hero-columns{animation:fadeUp 0.8s 0.6s both;}
+
+/* REVEAL ON SCROLL */
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity 0.7s ease,transform 0.7s ease;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+.reveal-delay-3{transition-delay:0.3s;}
+.reveal-delay-4{transition-delay:0.4s;}
+.reveal-delay-5{transition-delay:0.5s;}
+
+/* HORIZONTAL RULE ORNAMENT */
+.ornament-rule{
+  display:flex;align-items:center;gap:16px;
+  margin:0 auto 60px;
+  max-width:300px;
+}
+
+.ornament-rule::before,.ornament-rule::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(to right,transparent,var(--border));
+}
+
+.ornament-rule::after{
+  background:linear-gradient(to left,transparent,var(--border));
+}
+
+.ornament-diamond{
+  color:var(--gold);font-size:10px;
+}
+
+@media(max-width:1024px){
+  nav{padding:0 32px;}
+  .hero{padding:0 32px 80px;}
+  .manifesto-band{padding:60px 32px;}
+  .why-section,.vs-section,.products-section,.vetting-section,.covenant-section,.apply-section{padding:80px 32px;}
+  .hero-columns{grid-template-columns:1fr;gap:32px;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .vs-header-row,.vs-row{grid-template-columns:2fr 1fr 1fr 1fr;font-size:11px;}
+  .products-intro{grid-template-columns:1fr;}
+  .product-card{grid-template-columns:1fr;grid-template-rows:auto auto auto;}
+  .product-card-left,.product-card-right{border:none;border-bottom:1px solid var(--border);}
+  .vetting-layout{grid-template-columns:1fr;}
+  .covenant-pledges{grid-template-columns:1fr 1fr;}
+  footer{padding:32px;}
+}
+
+@media(max-width:768px){
+  nav .nav-links{display:none;}
+  .why-grid{grid-template-columns:1fr;}
+  .vs-section{overflow-x:auto;}
+  .vs-table{min-width:600px;}
+  .covenant-pledges{grid-template-columns:1fr;}
+  .product-features{grid-template-columns:1fr;}
+  .apply-btns{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<div class="royal-cursor" id="rc"></div>
+<div class="royal-cursor-ring" id="rcr"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-seal">
+    <div class="seal-mark">♔</div>
+    <div class="nav-wordmark">
+      <div class="nav-name">PRINCELEADS</div>
+      <div class="nav-sub">The Royal Standard</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#why" class="nav-link">Why Us</a>
+    <a href="#products" class="nav-link">Products</a>
+    <a href="#standard" class="nav-link">Our Standard</a>
+    <a href="#covenant" class="nav-link">The Covenant</a>
+  </div>
+  <button class="nav-apply"><span>Request Admission →</span></button>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <div class="hero-bg-crown">♔</div>
+  <div class="hero-lines"></div>
+
+  <div class="hero-eyebrow">
+    <div class="hero-eyebrow-line"></div>
+    <div class="hero-eyebrow-text">Revenue Infrastructure · By Selection Only</div>
+  </div>
+
+  <h1 class="hero-title">
+    Not Every<br>
+    Contractor<br>
+    <div class="title-ruled">
+      <em>Deserves This.</em>
+      <div class="title-rule"></div>
+    </div>
+  </h1>
+
+  <div class="hero-columns">
+    <div>
+      <p class="hero-statement">
+        "PrinceLeads exists for one reason — to connect the homeowner who deserves an ethical, skilled professional with the contractor who has earned that trust. We are the bridge between excellence and opportunity."
+      </p>
+    </div>
+    <div class="hero-right">
+      <div class="hero-credentials">
+        <div class="cred-item">
+          <div class="cred-num">1</div>
+          <div class="cred-label">Operator per<br>trade per territory</div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-num">100%</div>
+          <div class="cred-label">Vetted for<br>ethics & revenue</div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-num">Royal</div>
+          <div class="cred-label">Guidance for<br>every customer</div>
+        </div>
+      </div>
+      <div class="hero-cta-row">
+        <button class="btn-royal" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">View the Products</button>
+        <button class="btn-ghost" onclick="document.getElementById('standard').scrollIntoView({behavior:'smooth'})">Our Standard</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Discover</span>
+  </div>
+</section>
+
+<!-- ═══ MANIFESTO BAND ═══ -->
+<section class="manifesto-band">
+  <div class="manifesto-inner">
+    <div class="manifesto-label">The PrinceLeads Philosophy</div>
+    <p class="manifesto-text">"We don't sell leads. We install a royal standard of service — and we only allow it to be carried by those who have already earned it."</p>
+    <p class="manifesto-sub">Every homeowner calling a PrinceLeads operator is calling someone who has been vetted, measured, and held accountable. That is not a marketing promise. That is a structural guarantee.</p>
+  </div>
+</section>
+
+<!-- ═══ WHY US ═══ -->
+<section class="why-section" id="why">
+  <div class="section-eyebrow reveal">
+    <div class="section-eyebrow-line"></div>
+    <div class="section-eyebrow-text">Why PrinceLeads Wins</div>
+  </div>
+  <h2 class="section-title reveal reveal-delay-1">
+    Every Competitor<br>Sells <em>Quantity.</em><br>We Guard <em>Quality.</em>
+  </h2>
+
+  <div class="why-grid">
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-num">01</div>
+      <div class="why-icon">🏰</div>
+      <div class="why-title">We Reject More Than We Accept</div>
+      <div class="why-body">Every agency takes whoever can pay. We turn operators away. <strong>That selectivity is your competitive moat.</strong> When you carry the PrinceLeads seal, it means something because not everyone can get it.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-num">02</div>
+      <div class="why-icon">⚖️</div>
+      <div class="why-title">Ethics Is the Product</div>
+      <div class="why-body">Other lead platforms route to whoever bids highest. We route to whoever <strong>earned the right through reputation and results.</strong> Homeowners feel the difference. Contractors earn more because of it.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-3">
+      <div class="why-num">03</div>
+      <div class="why-icon">👑</div>
+      <div class="why-title">Territory Is Permanent</div>
+      <div class="why-body">Lead gen platforms play all sides. Your competitor is on the same network. With PrinceLeads, <strong>one operator per trade per territory — forever.</strong> Your market is sealed once you're in.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-num">04</div>
+      <div class="why-icon">📊</div>
+      <div class="why-title">We Measure Everything They Ignore</div>
+      <div class="why-body">Lead platforms measure clicks and impressions. We measure <strong>missed calls, booking rates, response times, and recovered revenue.</strong> You see the real numbers every Friday. No hiding behind vanity metrics.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-num">05</div>
+      <div class="why-icon">🤝</div>
+      <div class="why-title">A Guide, Not a Vendor</div>
+      <div class="why-body">Every other platform is transactional. We are a <strong>Royal Guide</strong> — invested in your reputation, your growth, and your client's experience. When you win, the network wins. That alignment doesn't exist anywhere else.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-3">
+      <div class="why-num">06</div>
+      <div class="why-icon">🛡️</div>
+      <div class="why-title">Your Reputation Is Protected</div>
+      <div class="why-body">Every operator in our network is continuously reviewed. <strong>Poor ethics, poor service, or declining standards means removal.</strong> That accountability protects you — because you share a network with only the best.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VS TABLE ═══ -->
+<section class="vs-section">
+  <div class="section-eyebrow reveal">
+    <div class="section-eyebrow-line"></div>
+    <div class="section-eyebrow-text">The Honest Comparison</div>
+  </div>
+  <h2 class="section-title reveal reveal-delay-1">Why <em>Nothing</em><br>Compares.</h2>
+
+  <div class="vs-table reveal reveal-delay-2">
+    <div class="vs-header-row">
+      <div class="vs-th">Feature</div>
+      <div class="vs-th ours">♔ PrinceLeads</div>
+      <div class="vs-th">Lead Gen Platforms</div>
+      <div class="vs-th">Marketing Agencies</div>
+    </div>
+
+    <div class="vs-row">
+      <div class="vs-cell feature-name">Operator vetting & ethics screening</div>
+      <div class="vs-cell ours"><span class="check-yes">✦</span> Mandatory — always</div>
+      <div class="vs-cell"><span class="check-no">✕</span> Anyone who pays</div>
+      <div class="vs-cell"><span class="check-no">✕</span> Anyone who pays</div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell feature-name">Territory exclusivity (1 per trade)</div>
+      <div class="vs-cell ours"><span class="check-yes">✦</span> Permanent seal</div>
+      <div class="vs-cell"><span class="check-no">✕</span> Sold to all competitors</div>
+      <div class="vs-cell"><span class="check-partial">◐</span> Sometimes, extra cost</div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell feature-name">Missed-call auto-recovery (&lt;60 sec)</div>
+      <div class="vs-cell ours"><span class="check-yes">✦</span> Every operator</div>
+      <div class="vs-cell"><span class="check-no">✕</span> Not offered</div>
+      <div class="vs-cell"><span class="check-no">✕</span> Not offered</div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell feature-name">Weekly Royal Ledger (real revenue data)</div>
+      <div class="vs-cell ours"><span class="check-yes">✦</span> Every Friday</div>
+      <div class="vs-cell"><span class="check-no">✕</span> Impressions only</div>
+      <div class="vs-cell"><span class="check-partial">◐</span> Monthly, vanity metrics</div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell feature-name">Homeowner trust signal</div>
+      <div class="vs-cell ours"><span class="check-yes">✦</span> Royal Seal of vetting</div>
+      <div class="vs-cell"><span class="check-no">✕</span> No differentiation</div>
+      <div class="vs-cell"><span class="check-no">✕</span> No differentiation</div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell feature-name">Booking-rate & response-time tracking</div>
+      <div class="vs-cell ours"><span class="check-yes">✦</span> Weekly analysis</div>
+      <div class="vs-cell"><span class="check-no">✕</span> Not tracked</div>
+      <div class="vs-cell"><span class="check-no">✕</span> Not tracked</div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell feature-name">Royal Guide relationship</div>
+      <div class="vs-cell ours"><span class="check-yes">✦</span> Core to the model</div>
+      <div class="vs-cell"><span class="check-no">✕</span> Pure transaction</div>
+      <div class="vs-cell"><span class="check-partial">◐</span> Account manager</div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell feature-name">Network accountability (poor ethics = removal)</div>
+      <div class="vs-cell ours"><span class="check-yes">✦</span> Enforced always</div>
+      <div class="vs-cell"><span class="check-no">✕</span> No enforcement</div>
+      <div class="vs-cell"><span class="check-no">✕</span> No enforcement</div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell feature-name">Contract minimum</div>
+      <div class="vs-cell ours"><span class="check-yes">✦</span> 90 days only</div>
+      <div class="vs-cell"><span class="check-no">✕</span> Per lead (addictive)</div>
+      <div class="vs-cell"><span class="check-no">✕</span> 6–12 months typical</div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell feature-name">Capacity pacing (no overload)</div>
+      <div class="vs-cell ours"><span class="check-yes">✦</span> King tier</div>
+      <div class="vs-cell"><span class="check-no">✕</span> Volume only</div>
+      <div class="vs-cell"><span class="check-no">✕</span> Not offered</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRODUCTS ═══ -->
+<section class="products-section" id="products">
+  <div class="products-intro">
+    <div class="products-intro-left">
+      <div class="section-eyebrow reveal">
+        <div class="section-eyebrow-line"></div>
+        <div class="section-eyebrow-text">The Product Suite</div>
+      </div>
+      <h2 class="section-title reveal reveal-delay-1">
+        Four Levels.<br>One <em>Standard.</em>
+      </h2>
+    </div>
+    <div class="products-intro-right reveal reveal-delay-2">
+      Every tier of PrinceLeads is built on the same covenant — <strong>measurement, accountability, and royal guidance.</strong> The difference between tiers is depth of optimization, not depth of care. Every operator, at every tier, receives the same ethical standard and the same weekly visibility into their business. What grows is the intelligence layer on top.
+    </div>
+  </div>
+
+  <div class="product-stack">
+
+    <!-- FOUNDING -->
+    <div class="product-card reveal">
+      <div class="product-card-left">
+        <div>
+          <div class="product-tier-tag">Limited Launch · 3 Per Trade</div>
+          <div class="product-name">FOUNDING OPERATOR</div>
+          <div class="product-tagline">"Claim your territory before the registry fills."</div>
+        </div>
+        <div class="product-price">
+          <div class="product-price-amount">$1,500</div>
+          <div class="product-price-period">per month · locks before price increase</div>
+        </div>
+      </div>
+      <div class="product-card-main">
+        <div class="product-what-label">What You Receive</div>
+        <div class="product-features">
+          <div class="pf-item">Call tracking & full recordings</div>
+          <div class="pf-item">Missed-call auto-text (&lt;60 sec)</div>
+          <div class="pf-item">After-hours routing setup</div>
+          <div class="pf-item">Weekly Royal Ledger report</div>
+          <div class="pf-item">Monthly control optimization call</div>
+          <div class="pf-item">Territory priority lock</div>
+        </div>
+        <div class="product-why">"The Founding tier exists to build proof together. You get in early, we learn your market, and you lock your price before the network opens to standard pricing. This is trust-building infrastructure — not a discount. It is earned."</div>
+      </div>
+      <div class="product-card-right">
+        <div class="product-badge badge-founding">Founding Tier</div>
+        <button class="product-access-btn">Request Access</button>
+      </div>
+    </div>
+
+    <!-- PRINCE INSTALL -->
+    <div class="product-card featured reveal reveal-delay-1">
+      <div class="product-card-left">
+        <div>
+          <div class="product-tier-tag">Core System · Standard Access</div>
+          <div class="product-name">PRINCE INSTALL</div>
+          <div class="product-tagline">"Measurement and control across every inbound call."</div>
+        </div>
+        <div class="product-price">
+          <div class="product-price-amount">$2,500</div>
+          <div class="product-price-period">per month · standard operator tier</div>
+        </div>
+      </div>
+      <div class="product-card-main">
+        <div class="product-what-label">What You Receive</div>
+        <div class="product-features">
+          <div class="pf-item">Everything in Founding tier</div>
+          <div class="pf-item">Call scoring & quality analysis</div>
+          <div class="pf-item">Response-time performance tracking</div>
+          <div class="pf-item">Booking-rate analysis & benchmarks</div>
+          <div class="pf-item">Weekly revenue leak audits</div>
+          <div class="pf-item">Territory discipline policy enforced</div>
+          <div class="pf-item">PrinceLeads Royal Seal (public)</div>
+          <div class="pf-item">Network referral eligibility</div>
+        </div>
+        <div class="product-why">"Prince Install is the complete revenue control layer. You know how many calls you get, how many you answer, how many book, and what changed this week vs last week. Most contractors have never seen their business this clearly. Once you do, you can't go back."</div>
+      </div>
+      <div class="product-card-right">
+        <div class="product-badge badge-standard">Most Selected</div>
+        <button class="product-access-btn">Apply for Prince Install</button>
+      </div>
+    </div>
+
+    <!-- NOBLE OPTIMIZATION -->
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-card-left">
+        <div>
+          <div class="product-tier-tag">Conversion Layer · Elite Access</div>
+          <div class="product-name">NOBLE OPTIMIZATION</div>
+          <div class="product-tagline">"Use the ledger to improve conversion every single week."</div>
+        </div>
+        <div class="product-price">
+          <div class="product-price-amount">$3,500</div>
+          <div class="product-price-period">per month · for operators who optimize</div>
+        </div>
+      </div>
+      <div class="product-card-main">
+        <div class="product-what-label">What You Receive</div>
+        <div class="product-features">
+          <div class="pf-item">Everything in Prince Install</div>
+          <div class="pf-item">Phone script refinement</div>
+          <div class="pf-item">Close-rate analysis & coaching</div>
+          <div class="pf-item">Booking pipeline diagnostics</div>
+          <div class="pf-item">Monthly growth roadmap session</div>
+          <div class="pf-item">Priority Royal Ledger insights</div>
+          <div class="pf-item">Noble Seal designation (client-facing)</div>
+          <div class="pf-item">Quarterly territory performance review</div>
+        </div>
+        <div class="product-why">"Noble operators don't just measure — they improve. Every week, the data shows a specific lever: a script gap, a slow response window, a booking drop. Noble tier converts that insight into direct action. The operators who grow fastest in our network are Noble operators."</div>
+      </div>
+      <div class="product-card-right">
+        <div class="product-badge badge-elite">Noble Tier</div>
+        <button class="product-access-btn">Apply for Noble</button>
+      </div>
+    </div>
+
+    <!-- KING PROTECTION -->
+    <div class="product-card reveal reveal-delay-3">
+      <div class="product-card-left">
+        <div>
+          <div class="product-tier-tag">Invitation Only · Protected Market</div>
+          <div class="product-name">KING PROTECTION</div>
+          <div class="product-tagline">"Your market is not just exclusive. It is sealed."</div>
+        </div>
+        <div class="product-price">
+          <div class="product-price-amount">$5,000+</div>
+          <div class="product-price-period">per month · invitation only</div>
+        </div>
+      </div>
+      <div class="product-card-main">
+        <div class="product-what-label">What You Receive</div>
+        <div class="product-features">
+          <div class="pf-item">Everything in Noble Optimization</div>
+          <div class="pf-item">Permanent territory protection terms</div>
+          <div class="pf-item">Capacity pacing (prevent overload)</div>
+          <div class="pf-item">Demand forecasting & seasonality prep</div>
+          <div class="pf-item">Priority routing from all network sources</div>
+          <div class="pf-item">Highest Prince List placement</div>
+          <div class="pf-item">King Seal — highest client-facing trust mark</div>
+          <div class="pf-item">Direct Royal Guide relationship</div>
+        </div>
+        <div class="product-why">"King operators are not just protected — they are paced. We match demand to capacity so they never burn out, never over-promise, and never under-deliver. A King operator's reputation is managed at the network level. Their market is theirs. Permanently."</div>
+      </div>
+      <div class="product-card-right">
+        <div class="product-badge badge-king">By Invitation</div>
+        <button class="product-access-btn" style="opacity:0.5;pointer-events:none;font-style:italic;">Invitation Only</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ VETTING — OUR STANDARD ═══ -->
+<section class="vetting-section" id="standard">
+  <div class="vetting-layout">
+    <div class="vetting-left">
+      <div class="section-eyebrow reveal">
+        <div class="section-eyebrow-line"></div>
+        <div class="section-eyebrow-text">The Admission Standard</div>
+      </div>
+      <h2 class="section-title reveal reveal-delay-1">We Turn<br><em>Most Away.</em></h2>
+      <div class="vetting-philosophy reveal reveal-delay-2">
+        "We do not accept every contractor who applies. We accept contractors who have already proven they deserve the homeowners we send them."
+      </div>
+      <div class="vetting-body reveal reveal-delay-3">
+        This is not exclusivity for its own sake. It is <strong>structural integrity.</strong> Every homeowner who calls a PrinceLeads operator is calling a business that has been measured against our standard — not just once, but continuously. When that standard falls, so does the operator's place in the network.
+        <br><br>
+        This is what separates PrinceLeads from every lead generation platform in existence. <strong>We are not a marketplace. We are a guild.</strong>
+      </div>
+    </div>
+    <div class="vetting-right">
+      <div class="vetting-criteria">
+        <div class="criterion reveal reveal-delay-1">
+          <div class="crit-icon">📈</div>
+          <div class="crit-body">
+            <div class="crit-title">Proven Revenue Margins</div>
+            <div class="crit-desc">Operators must demonstrate <strong>sustainable, healthy margins</strong> — not just volume. A contractor buried in overhead and cutting corners on materials does not qualify. We protect homeowners from that outcome.</div>
+          </div>
+        </div>
+        <div class="criterion reveal reveal-delay-2">
+          <div class="crit-icon">⭐</div>
+          <div class="crit-body">
+            <div class="crit-title">Ethical Reputation — Verified</div>
+            <div class="crit-desc">We review Google reviews, BBB standing, licensing, and public complaint history. A pattern of disputes, incomplete work, or dishonest pricing is an <strong>automatic disqualification.</strong></div>
+          </div>
+        </div>
+        <div class="criterion reveal reveal-delay-3">
+          <div class="crit-icon">🔧</div>
+          <div class="crit-body">
+            <div class="crit-title">Craft Accountability</div>
+            <div class="crit-desc">We don't just accept operators who talk about quality — we measure their booking rates, response consistency, and customer experience over time. <strong>Performance is tracked weekly.</strong> Decline triggers a review.</div>
+          </div>
+        </div>
+        <div class="criterion reveal reveal-delay-4">
+          <div class="crit-icon">🤝</div>
+          <div class="crit-body">
+            <div class="crit-title">Client-First Operating Philosophy</div>
+            <div class="crit-desc">We ask directly: how do you handle a job that goes wrong? What do you do when a customer is unhappy? The answer tells us everything. <strong>We only work with operators who put the homeowner first — not their margin.</strong></div>
+          </div>
+        </div>
+        <div class="criterion reveal reveal-delay-5">
+          <div class="crit-icon">♔</div>
+          <div class="crit-body">
+            <div class="crit-title">Ongoing Standards Enforcement</div>
+            <div class="crit-desc">Admission is not permanent by default — it is renewed by performance. <strong>Operators who fall below our standard are removed from the network</strong>, regardless of tier. The Royal Standard has no exceptions.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COVENANT ═══ -->
+<section class="covenant-section" id="covenant">
+  <div class="covenant-center">
+    <span class="covenant-ornament">⚜</span>
+    <h2 class="covenant-title reveal">The Royal <em>Covenant.</em></h2>
+    <p class="covenant-body reveal reveal-delay-1">
+      PrinceLeads is not a transaction. It is a covenant between three parties — the homeowner who needs trustworthy service, the contractor who has earned the right to provide it, and PrinceLeads as the Royal Guide who maintains the bridge between them. Every decision we make serves this triangle. Every operator we admit strengthens it. Every operator we remove protects it.
+    </p>
+
+    <div class="ornament-rule">
+      <span class="ornament-diamond">◆</span>
+    </div>
+
+    <div class="covenant-pledges reveal reveal-delay-2">
+      <div class="pledge">
+        <span class="pledge-icon">🏠</span>
+        <div class="pledge-title">To the Homeowner</div>
+        <div class="pledge-body">Every contractor in our network has been vetted, measured, and held to a standard that most platforms don't even ask about. You are not choosing from a list. You are choosing from a curated guild of the region's best.</div>
+      </div>
+      <div class="pledge">
+        <span class="pledge-icon">🔨</span>
+        <div class="pledge-title">To the Contractor</div>
+        <div class="pledge-body">We will protect your territory, grow your revenue, surface the data that makes you better, and represent your reputation with the care it deserves. We treat you as a partner — not a customer number.</div>
+      </div>
+      <div class="pledge">
+        <span class="pledge-icon">♔</span>
+        <div class="pledge-title">To the Standard</div>
+        <div class="pledge-body">We will never compromise the network for growth. We will remove operators who fall short, even profitable ones. The standard is the product. Without it, PrinceLeads is nothing. We protect it above all else.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ APPLY ═══ -->
+<section class="apply-section">
+  <div class="apply-inner">
+    <div class="apply-seal">♔</div>
+    <h2 class="apply-title reveal">Request<br>Admission.</h2>
+    <p class="apply-body reveal reveal-delay-1">
+      If you have built a contracting business on ethical work, fair pricing, and genuine craft — PrinceLeads may be the infrastructure your reputation has earned. Applications are reviewed within 48 hours. Most are declined. The few who are admitted join a network that works for them permanently.
+    </p>
+    <div class="apply-warning reveal reveal-delay-2">
+      <strong>"We are not the right fit for every contractor."</strong><br>
+      If your business cannot meet our standard, we will tell you directly — and why.
+    </div>
+    <div class="apply-btns reveal reveal-delay-3">
+      <button class="btn-royal">Apply for Operator Admission</button>
+      <button class="btn-ghost">Schedule a Clarity Call</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div>
+    <div class="footer-brand">♔ PRINCELEADS</div>
+    <div class="footer-tagline" style="margin-top:4px;">The Royal Standard · Revenue Infrastructure by Selection</div>
+  </div>
+  <div class="footer-mark">One operator per trade. One standard. Always.</div>
+</footer>
+
+<script>
+// CURSOR
+const rc = document.getElementById('rc');
+const rcr = document.getElementById('rcr');
+let mx=0,my=0;
+
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  rc.style.left=(mx-3)+'px';
+  rc.style.top=(my-3)+'px';
+  rcr.style.left=(mx-16)+'px';
+  rcr.style.top=(my-16)+'px';
+});
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// NAV SCROLL EFFECT
+window.addEventListener('scroll',()=>{
+  const nav = document.querySelector('nav');
+  if(window.scrollY > 80){
+    nav.style.borderBottomColor='rgba(200,149,42,0.25)';
+  } else {
+    nav.style.borderBottomColor='rgba(200,149,42,0.18)';
+  }
+});
+
+// SMOOTH SCROLL FOR NAV LINKS
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target) target.scrollIntoView({behavior:'smooth'});
+  });
+});
+
+// CURSOR SCALE ON INTERACTIVE
+document.querySelectorAll('button,a').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    rc.style.transform='scale(2)';
+    rc.style.background='rgba(200,149,42,0.6)';
+  });
+  el.addEventListener('mouseleave',()=>{
+    rc.style.transform='scale(1)';
+    rc.style.background='var(--gold3)';
+  });
+});
+</script>
+</body>
+</html>
